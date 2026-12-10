@@ -11,3 +11,15 @@ Budget- if Budget > 500000 Priority High else Low
 Priority Level- low, medium, high 
 Followup Date
 Customer Requirement
+
+
+
+Python Methods- 
+_inhertit - to extend existing CRM  from Odoo
+@api.onchange- Helps in changing the priority when budget is higher than 500000
+Create(), write() - create new records and and updates them
+
+XML Inheritance - 
+inherit_id- refer to existing crm from odoo
+group - organize the additional customer field
+required - expected budget is compulsary
