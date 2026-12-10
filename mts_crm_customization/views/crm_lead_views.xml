@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_mts"
+            model="ir.ui.view">
+
+        <field name="name">
+            crm.lead.form.inherit.mts
+        </field>
+
+        <field name="model">crm.lead</field>
+
+        <field name="inherit_id"
+               ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet/notebook"
+                   position="before">
+
+                <group string="Additional Customer Information"
+                       name="additional_customer_information">
+
+                    <group>
+                        <field name="customer_type"/>
+
+                        <field name="company_currency"
+                               invisible="1"/>
+
+                        <field name="expected_budget"
+                               required="1"
+                               widget="monetary"
+                               options="{'currency_field': 'company_currency'}"/>
+                    </group>
+
+                    <group>
+                        <field name="priority_level"
+                               readonly="expected_budget &gt; 500000"/>
+
+                        <field name="follow_up_date"/>
+                    </group>
+
+                    <group colspan="2">
+                        <field name="customer_requirements"
+                               placeholder="Enter customer requirements here..."/>
+                    </group>
+
+                </group>
+
+            </xpath>
+
+        </field>
+
+    </record>
+</odoo>
